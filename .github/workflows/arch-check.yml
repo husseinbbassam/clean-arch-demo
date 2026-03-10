@@ -1,0 +1,20 @@
+name: Architecture Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  arch-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run PR-Sentry Architecture Check
+        uses: husseinbbassam/pr-sentry-action@main
+        with:
+          solution-path: ./CleanArchDemo.sln
+          strict-mode: 'true'
